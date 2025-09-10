@@ -10,8 +10,8 @@ export default function SubjectProgress({ subjects, progress }) {
   }));
 
   return (
-    <div className="bg-white rounded-2xl shadow p-4">
-      <h2 className="text-lg font-semibold mb-3">Subject-wise Completion %</h2>
+    <div className="bg-gray-300 rounded-2xl shadow p-4">
+      <h2 className="text-lg text-black font-semibold mb-3">Subject-wise Completion %</h2>
       <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Pie data={data} dataKey="value" nameKey="name" outerRadius={120} label>
@@ -22,9 +22,9 @@ export default function SubjectProgress({ subjects, progress }) {
       </ResponsiveContainer>
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mt-4">
         {subjects.map((s) => (
-          <div key={s.key} className="text-sm border rounded-lg p-2 flex items-center justify-between">
+          <div key={s.key} className="text-sm text-black border rounded-lg p-2 flex items-center justify-between">
             <span>{s.key}</span>
-            <span className="font-semibold">{progress[s.key] || 0}/{s.total}</span>
+            <span className="text-black font-semibold">{progress[s.key] || 0}/{s.total}</span>
           </div>
         ))}
       </div>
